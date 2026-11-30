@@ -32,23 +32,34 @@ double solve_for_x_normal(const double x);
 void exit_with_message(const char *message);
 
  /**
+ * @brief Проверить что число меньше или равно нулю
+ * @param n число которое проверяется
+ * @return 1 если число меньше или равно нулю иначе 0
+ */
+int check_nonpositive(double n);
+
+ /**
  * @brief Начало выполнения программы
  * @return Если всё прошло успешно, то 0, если ввод неправильный, то 1
  */
 int main(void) {
     printf("Enter step: ");
     const double step = get_double();
-    if (step <= 0.0) exit_with_message("Step should be >0");
-    
+    if (check_nonpositive(step)) {
+        exit_with_message("Step should be >0");
+    }
     printf("Enter interval start: ");
     const double interval_start = get_double();
     printf("Enter interval end: ");
     const double interval_end = get_double();
-    if (interval_end < interval_start) exit_with_message("Interval end should be greater or equal interval start");
-    
+    if (interval_end < interval_start) {
+        exit_with_message("Interval end should be greater or equal interval start");
+    }
     printf("Enter precision: ");
     const double epsilon = get_double();
-    if (epsilon <= 0.0) exit_with_message("Precision should be >0");
+    if (check_nonpositive(epsilon)) {
+        exit_with_message("Precision should be >0");
+    }
 
     printf("      x      |    e^(2x)    |     Sum\n");
     for (double x = interval_start; x <= interval_end + step / 2.0; x += step) {
@@ -87,4 +98,8 @@ void exit_with_message(const char *message) {
         printf("ERROR: %s\n", message);
     }
     exit(1);
+}
+
+int check_nonpositive(double n) {
+    return n <= 0 ? 1 : 0;
 }
