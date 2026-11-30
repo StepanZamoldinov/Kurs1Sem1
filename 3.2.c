@@ -21,21 +21,21 @@ double get_double(void);
  * @param k Номер текущего элемента суммы
  * @return Следующий элемент суммы
  */
-double calculate_next(double last, double k);
+double calculate_next(const double last, const int previous_index);
 
  /**
  * @brief Вычислить сумму первых n членов последовательности (k=1,2,3,...,n) рекуррентным способом
  * @param n Количество элементов суммы
  * @return Вычисленное значение
  */
-double calculate_sum_n(double n);
+double calculate_sum_n(const double n);
 
  /**
  * @brief Вычислить сумму всех членов последовательности, по модулю не меньших заданного epsilon рекуррентным способом
  * @param epsilon точность вычисления, т.е. минимальный по модулю элемент последовательности который будет суммироваться
  * @return Вычисленное значение
  */
-double calculate_sum_epsilon(double epsilon);
+double calculate_sum_epsilon(const double epsilon);
 
  /**
  * @brief Начало выполнения программы
@@ -79,11 +79,12 @@ double get_double(void) {
     return ret;
 }
 
-double calculate_next(double last, double k) {
-    return last * (-1) / ((2*k - 1) * (2*k - 2));
+double calculate_next(const double last, const int previous_index) {
+    return -last / ((2.0 * previous_index + 1.0) *
+                   (2.0 * previous_index));
 }
 
-double calculate_sum_n(double n) {
+double calculate_sum_n(const double n) {
     double last = 1.0L;
     double sum = last;
     int k = 1;
@@ -94,16 +95,16 @@ double calculate_sum_n(double n) {
     return sum;
 }
 
-double calculate_sum_epsilon(double epsilon) {
+double calculate_sum_epsilon(const double epsilon) {
     double last = 1.0;
-    double sum = last;
-    int k = 1;
+    double sum = 0.0;
+    int previous_index = 1;
+
     while (fabs(last) >= epsilon) {
-        k++;
-        last = calculate_next(last, k);
-        if (fabs(last) >= epsilon) {
-            sum += last;
-        }
+        sum += last;
+        last = calculate_next(last, previous_index);
+        ++previous_index;
     }
+
     return sum;
 }
