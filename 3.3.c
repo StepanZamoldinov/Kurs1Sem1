@@ -36,7 +36,7 @@ void exit_with_message(const char *message);
  * @param n число которое проверяется
  * @return 1 если число меньше или равно нулю иначе 0
  */
-int check_nonpositive(double n);
+int check_nonpositive(const double n);
 
  /**
  * @brief Начало выполнения программы
@@ -100,6 +100,6 @@ void exit_with_message(const char *message) {
     exit(1);
 }
 
-int check_nonpositive(double n) {
+int check_nonpositive(const double n) {
     return n <= 0 ? 1 : 0;
 }
