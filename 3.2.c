@@ -38,22 +38,29 @@ double calculate_sum_n(const double n);
 double calculate_sum_epsilon(const double epsilon);
 
  /**
+ * @brief Завершить выполнение программы и вывести ошибку
+ * @param message Сообщение об ошибке
+ */
+void exit_with_message(const char *message);
+
+ /**
  * @brief Начало выполнения программы
  * @return Если всё прошло учпешно, то 0, если пользователь ввёл неправильное число, то 1
  */
 int main(void) {
     printf("Enter count: ");
     int n = get_int();
-    if (n <= 0) return 1;
+    if (n <= 0) {
+        exit_with_message("Count should be >0");
+    }
     printf("Enter precision: ");
     double epsilon = get_double();
-    if (epsilon <= 0.0) return 1;
+    if (epsilon <= 0.0) {
+        exit_with_message("Precision should be >0");
+    }
 
     printf("=================\n");
-    double sum_n = calculate_sum_n(n);
-    double sum_epsilon = calculate_sum_epsilon(epsilon);
-
-    printf("Sum of %d elements:\n\t%.32lf\nSum of elements with precision of %.32lf:\n\t%.32lf\n", n, sum_n, epsilon, sum_epsilon);
+    printf("Sum of %d elements:\n\t%.32lf\nSum of elements with precision of %.32lf:\n\t%.32lf\n", n, calculate_sum_n(n), epsilon, calculate_sum_epsilon(epsilon));
     printf("=================\n");
     printf("ADDITIONAL TASK(var 9):\n");
     for (unsigned short i = 1000u; i < 9999u; i++) {
@@ -69,13 +76,13 @@ int main(void) {
 
 int get_int(void) {
     int ret = 0;
-    if (scanf("%d", &ret) != 1) exit(1);
+    if (scanf("%d", &ret) != 1) exit_with_message("Cant get int");
     return ret;
 }
 
 double get_double(void) {
     double ret = 0.0;
-    if (scanf("%lf", &ret) != 1) exit(1);
+    if (scanf("%lf", &ret) != 1) exit_with_message("Cant get double");
     return ret;
 }
 
@@ -107,4 +114,11 @@ double calculate_sum_epsilon(const double epsilon) {
     }
 
     return sum;
+}
+
+void exit_with_message(const char *message) {
+    if (message != NULL) {
+        printf("ERROR: %s\n", message);
+    }
+    exit(1);
 }
